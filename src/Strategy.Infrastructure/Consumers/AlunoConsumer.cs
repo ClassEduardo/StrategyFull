@@ -15,6 +15,6 @@ public class AlunoConsumer(
 
     protected override async Task HandleAsync(Event message, CancellationToken cancellationToken)
     {
-        _strategyContext.ExecuteAsync(message, cancellationToken);
+        var retorno = _strategyContext.ExecuteAsync(message, cancellationToken);
     }
 }

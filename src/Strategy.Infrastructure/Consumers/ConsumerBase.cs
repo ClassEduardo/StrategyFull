@@ -23,7 +23,8 @@ public abstract class ConsumerBase<TMessage>(
             durable: true,
             exclusive: false,
             autoDelete: false,
-            arguments: new Dictionary<string, object?> { { "x-queue-type", "quorum" } }
+            arguments: new Dictionary<string, object?> { { "x-queue-type", "quorum" } },
+            cancellationToken: cancellationToken
         );
 
         Console.WriteLine("Waiting message [*]");

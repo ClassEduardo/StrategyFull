@@ -6,7 +6,7 @@ using Strategy.Infrastructure.Interfaces;
 
 namespace Strategy.Infrastructure.Connection;
 
-public class PersistentRabbitMqConnection(
+public class RabbitMqConnection(
     IOptions<RabbitMqSettings> options
 ) : IRabbitMqConnection
 {

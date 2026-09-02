@@ -5,10 +5,10 @@ using Strategy.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddAplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddApplication();
 
-builder.Services.AddSingleton<IStrategyContext, StrategyContext>();
+builder.Services.AddScoped<IStrategyContext, StrategyContext>();
 
 builder.Services.AddOpenApi();
 

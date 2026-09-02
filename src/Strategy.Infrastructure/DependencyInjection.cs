@@ -1,7 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Strategy.Domain.Repository;
+using Strategy.Infrastructure.Connection;
 using Strategy.Infrastructure.Data;
+using Strategy.Infrastructure.Interfaces;
+using Strategy.Infrastructure.Repository;
 
 namespace Strategy.Infrastructure;
 
@@ -29,6 +33,9 @@ public static class DependencyInjection
             options.EnableSensitiveDataLogging();
             options.EnableDetailedErrors();
         });
+
+        services.AddSingleton<IRabbitMqConnection, RabbitMqConnection>();
+        services.AddScoped(typeof(IRepositoryBase<>), typeof(RepositoryBase<>));
 
         return services;
     }

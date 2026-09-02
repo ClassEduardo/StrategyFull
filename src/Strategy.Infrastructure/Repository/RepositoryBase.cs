@@ -1,14 +1,15 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Strategy.Domain.Repository;
+using Strategy.Infrastructure.Data;
 
 namespace Strategy.Infrastructure.Repository;
 
 public class RepositoryBase<T>(
-    DbContext context
+    AppDbContext context
 ) : IRepositoryBase<T> where T : class
 {
-    protected readonly DbContext _context = context;
+    protected readonly AppDbContext _context = context;
     protected readonly DbSet<T> _dbSet = context.Set<T>();
 
     public virtual IQueryable<T> Query()

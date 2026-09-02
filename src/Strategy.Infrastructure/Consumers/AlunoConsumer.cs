@@ -6,14 +6,14 @@ namespace Strategy.Infrastructure.Consumers;
 
 public class AlunoConsumer(
     IRabbitMqConnection rabbitMqConnection,
-    IMessageStrategyFactory strategyContext
+    IStrategyContext strategyContext
 ) : ConsumerBase<Event>(rabbitMqConnection)
 {
     protected override string QueueName => "Strategy.Queue";
-    private readonly IMessageStrategyFactory _strategyContext = strategyContext;
+    private readonly IStrategyContext _strategyContext = strategyContext;
 
-    protected override async Task HandleAsync(Event receivedEvent, CancellationToken cancellationToken)
+    protected override async Task HandleAsync(Event eventReceived, CancellationToken cancellationToken)
     {
-        await _strategyContext.ExecuteAsync(receivedEvent.Type, receivedEvent.Message, cancellationToken);
+        await _strategyContext.ExecuteAsync(eventReceived, cancellationToken);
     }
 }

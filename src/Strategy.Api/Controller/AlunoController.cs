@@ -9,10 +9,10 @@ namespace Strategy.Api.Controller;
 [ApiController]
 [Route("aluno")]
 public class AlunoController(
-    IMessageStrategyFactory context
+    IStrategyContext context
 ) : ControllerBase
 {
-    private readonly IMessageStrategyFactory _context = context;
+    private readonly IStrategyContext _context = context;
     [HttpPost("create")]
     public async Task<IActionResult> CraeteAluno([FromBody] Event bodyEvent, CancellationToken ct)
     {

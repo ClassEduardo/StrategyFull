@@ -4,22 +4,28 @@ using Strategy.Domain.DTOs;
 
 namespace Strategy.Application.Strategies;
 
-public class MessageStrategyFactory(
+public class StrategyContext(
     IServiceProvider serviceProvider
-) : IMessageStrategyFactory
+) : IStrategyContext
 {
     public async Task ExecuteAsync(
-        string strategyType,
-        string eventReceived,
+        Event eventReceived,
         CancellationToken cancellationToken
     )
     {
         using var scope = serviceProvider.CreateScope();
-
+        
         var strategies = scope.ServiceProvider.GetRequiredService<IEnumerable<IMessageStrategy>>();
-        var strategy = strategies.FirstOrDefault(s => s.Type == strategyType)
-            ?? throw new InvalidOperationException($"Strategy '{strategyType}' não encontrada.");
+        // Dictionary é -> O(1) - mais rápido
+        // FirstOrDefault é -> O(n) - itera a coleção
+        var strategyDict = strategies.ToDictionary(x => x.Type, StringComparer.OrdinalIgnoreCase);
 
-        await strategy.ExecuteAsync(eventReceived, cancellationToken);
+        if (!strategyDict.TryGetValue(eventReceived.Type, out var strategy))
+        {
+            throw new InvalidOperationException(
+                $"Strategy '{eventReceived.Type}' não encontrada.");
+        }
+
+        await strategy.ExecuteAsync(eventReceived.Message, cancellationToken);
     }
 }

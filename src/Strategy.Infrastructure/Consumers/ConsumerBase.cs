@@ -63,7 +63,7 @@ public abstract class ConsumerBase<TMessage>(
         await messageChannel.BasicConsumeAsync(
             queue: QueueName,
             autoAck: false,
-            consumerTag: "my-consumer",
+            consumerTag: "Strategy.Consumer",
             noLocal: false,
             exclusive: false,
             arguments: null,

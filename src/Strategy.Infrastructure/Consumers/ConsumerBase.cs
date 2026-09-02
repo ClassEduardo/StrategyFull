@@ -4,7 +4,7 @@ using Microsoft.Extensions.Hosting;
 using RabbitMQ.Client.Events;
 using Strategy.Infrastructure.Interfaces;
 
-namespace Strategy.Infrastructure.Consumer;
+namespace Strategy.Infrastructure.Consumers;
 
 public abstract class ConsumerBase<TMessage>(
     IRabbitMqConnection rabbitMqConnection
@@ -23,7 +23,6 @@ public abstract class ConsumerBase<TMessage>(
             durable: true,
             exclusive: false,
             autoDelete: false,
-            arguments: new Dictionary<string, object?> { { "x-queue-type", "quorum" } },
             cancellationToken: cancellationToken
         );
 
@@ -63,7 +62,7 @@ public abstract class ConsumerBase<TMessage>(
 
         await messageChannel.BasicConsumeAsync(
             queue: QueueName,
-            autoAck: true,
+            autoAck: false,
             consumerTag: "my-consumer",
             noLocal: false,
             exclusive: false,

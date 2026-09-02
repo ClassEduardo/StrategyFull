@@ -1,20 +1,19 @@
 using Strategy.Application.Interface;
 using Strategy.Domain.DTOs;
-using Strategy.Infrastructure.Consumer;
 using Strategy.Infrastructure.Interfaces;
 
 namespace Strategy.Infrastructure.Consumers;
 
 public class AlunoConsumer(
     IRabbitMqConnection rabbitMqConnection,
-    IStrategyContext strategyContext
+    IMessageStrategyFactory strategyContext
 ) : ConsumerBase<Event>(rabbitMqConnection)
 {
     protected override string QueueName => "Strategy.Queue";
-    private readonly IStrategyContext _strategyContext = strategyContext;
+    private readonly IMessageStrategyFactory _strategyContext = strategyContext;
 
-    protected override async Task HandleAsync(Event message, CancellationToken cancellationToken)
+    protected override async Task HandleAsync(Event receivedEvent, CancellationToken cancellationToken)
     {
-        var retorno = _strategyContext.ExecuteAsync(message, cancellationToken);
+        await _strategyContext.ExecuteAsync(receivedEvent.Type, receivedEvent.Message, cancellationToken);
     }
 }

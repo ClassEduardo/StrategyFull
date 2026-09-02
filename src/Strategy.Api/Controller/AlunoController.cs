@@ -9,16 +9,16 @@ namespace Strategy.Api.Controller;
 [ApiController]
 [Route("aluno")]
 public class AlunoController(
-    IStrategyContext context
+    IMessageStrategyFactory context
 ) : ControllerBase
 {
-    private readonly IStrategyContext _context = context;
+    private readonly IMessageStrategyFactory _context = context;
     [HttpPost("create")]
-    public async Task<IActionResult> CraeteAluno([FromBody] Event aluno, CancellationToken ct)
+    public async Task<IActionResult> CraeteAluno([FromBody] Event bodyEvent, CancellationToken ct)
     {
         try
         {
-            await _context.ExecuteAsync(aluno, ct);
+            await _context.ExecuteAsync(bodyEvent.Type, bodyEvent.Message, ct);
             return Ok();
         }
         catch (OperationCanceledException)

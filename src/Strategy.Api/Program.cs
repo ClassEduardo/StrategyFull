@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
 
-builder.Services.AddScoped<IStrategyContext, StrategyContext>();
+builder.Services.AddSingleton<IMessageStrategyFactory, MessageStrategyFactory>();
 
 builder.Services.AddOpenApi();
 

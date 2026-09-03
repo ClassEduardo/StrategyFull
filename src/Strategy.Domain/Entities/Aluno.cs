@@ -17,6 +17,6 @@ public class Aluno
     [MaxLength(100)]
     public required string Nome { get; set; }
 
-    [Column("Matrícula")]
+    [Column("Matricula")]
     public required int Matricula { get; set; }
 }

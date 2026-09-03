@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Newtonsoft.Json;
 using Strategy.Application.Interface;
 using Strategy.Domain.DTOs;
 

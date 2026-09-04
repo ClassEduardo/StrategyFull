@@ -1,17 +1,18 @@
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Strategy.Application.Interface;
+using Strategy.Application.StrategyAttribute;
 using Strategy.Domain.Entities;
 using Strategy.Domain.Repository;
 
 namespace Strategy.Application.Strategies;
 
+[StrategyKey("UpdateAlunoStrategy")]
 public class UpdateAlunoStrategy(
         IRepositoryBase<Aluno> alunoRepository,
         ILogger<CreateAlunoStrategy> logger
 ) : IMessageStrategy
 {
-    public string Type => "UpdateAlunoStrategy";
     private readonly IRepositoryBase<Aluno> _alunoRepository = alunoRepository;
     private readonly ILogger<CreateAlunoStrategy> _logger = logger;
 

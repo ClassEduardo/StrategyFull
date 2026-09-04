@@ -2,18 +2,18 @@
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using Strategy.Application.Interface;
-using Strategy.Domain.DTOs;
+using Strategy.Application.StrategyAttribute;
 using Strategy.Domain.Entities;
 using Strategy.Domain.Repository;
 
 namespace Strategy.Application.Strategies;
 
+[StrategyKey("CreateAlunoStrategy")]
 public class CreateAlunoStrategy(
     IRepositoryBase<Aluno> alunoRepository,
     ILogger<CreateAlunoStrategy> logger
 ) : IMessageStrategy
 {
-    public string Type => "CreateAlunoStrategy";
     private readonly IRepositoryBase<Aluno> _alunoRepository = alunoRepository;
     private readonly ILogger<CreateAlunoStrategy> _logger = logger;
 

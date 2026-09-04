@@ -10,21 +10,14 @@ public class StrategyContext(
 ) : IStrategyContext
 {
     public async Task ExecuteAsync(
-        Event eventReceived,
-        CancellationToken cancellationToken
-    )
+        Event eventReceived, 
+        CancellationToken cancellationToken)
     {
         using var scope = serviceProvider.CreateScope();
-        
-        var strategies = scope.ServiceProvider.GetRequiredService<IEnumerable<IMessageStrategy>>();
 
-        var strategyDict = strategies.ToDictionary(x => x.Type, StringComparer.OrdinalIgnoreCase);
-
-        if (!strategyDict.TryGetValue(eventReceived.Type, out var strategy))
-        {
-            throw new InvalidOperationException(
+        var strategy = scope.ServiceProvider.GetKeyedService<IMessageStrategy>(eventReceived.Type)
+            ?? throw new InvalidOperationException(
                 $"Strategy '{eventReceived.Type}' não encontrada.");
-        }
 
         await strategy.ExecuteAsync(eventReceived.Message, cancellationToken);
     }

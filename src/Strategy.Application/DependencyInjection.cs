@@ -1,5 +1,7 @@
+using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
 using Strategy.Application.Interface;
+using Strategy.Application.StrategyAttribute;
 
 namespace Strategy.Application;
 
@@ -7,18 +9,20 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        var strategies = typeof(IMessageStrategy)
-            .Assembly
+        var strategyTypes = typeof(IMessageStrategy).Assembly
             .GetTypes()
-            .Where(type =>
-                typeof(IMessageStrategy).IsAssignableFrom(type) &&
-                type is {IsInterface: false, IsAbstract: false});
+            .Where(assembly => typeof(IMessageStrategy).IsAssignableFrom(assembly) &&
+                        assembly is { IsInterface: false, IsAbstract: false });
 
-        foreach (var strategy in strategies)
+        foreach (var type in strategyTypes)
         {
-            services.AddScoped(typeof(IMessageStrategy), strategy);
+            var attribute = type.GetCustomAttribute<StrategyKeyAttribute>()
+                ?? throw new InvalidOperationException(
+                    $"{type.Name} implementa IMessageStrategy mas não tem [StrategyKey].");
+
+            services.AddKeyedScoped(typeof(IMessageStrategy), attribute.Key, type);
         }
 
         return services;
-    }   
+    }
 }

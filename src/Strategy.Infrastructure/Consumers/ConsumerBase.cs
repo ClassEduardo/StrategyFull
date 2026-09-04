@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
 using RabbitMQ.Client.Events;
 using Strategy.Infrastructure.Interfaces;
 
@@ -50,8 +51,10 @@ public abstract class ConsumerBase<TMessage>(
                     multiple: false,
                     cancellationToken: cancellationToken);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
+
                 await messageChannel.BasicNackAsync(
                     deliveryEventArgs.DeliveryTag,
                     multiple: false,

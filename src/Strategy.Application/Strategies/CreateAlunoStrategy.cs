@@ -13,22 +13,22 @@ public class CreateAlunoStrategy(
     ILogger<CreateAlunoStrategy> logger
 ) : IMessageStrategy
 {
+    public string Type => "CreateAlunoStrategy";
     private readonly IRepositoryBase<Aluno> _alunoRepository = alunoRepository;
     private readonly ILogger<CreateAlunoStrategy> _logger = logger;
-    public string Type => "CreateAlunoStrategy";
 
-    public async Task ExecuteAsync(string message, CancellationToken ct)
+    public async Task ExecuteAsync(string message, CancellationToken cancellationToken)
     {
         try
         {
             var alunoToCreate = JsonConvert.DeserializeObject<Aluno>(message)
                 ?? throw new ArgumentException("Objeto aluno inválido");
 
-            await _alunoRepository.AddAsync(alunoToCreate, ct);
+            await _alunoRepository.AddAsync(alunoToCreate, cancellationToken);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Falha ao processar mensagem de aluno. Message: {Message}", message);
+            _logger.LogError(ex, "Falha ao criação de aluno. Message: {Message}", message);
             throw;
         }
     }

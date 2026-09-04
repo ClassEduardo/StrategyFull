@@ -17,8 +17,7 @@ public class StrategyContext(
         using var scope = serviceProvider.CreateScope();
         
         var strategies = scope.ServiceProvider.GetRequiredService<IEnumerable<IMessageStrategy>>();
-        // Dictionary é -> O(1) - mais rápido
-        // FirstOrDefault é -> O(n) - itera a coleção
+
         var strategyDict = strategies.ToDictionary(x => x.Type, StringComparer.OrdinalIgnoreCase);
 
         if (!strategyDict.TryGetValue(eventReceived.Type, out var strategy))

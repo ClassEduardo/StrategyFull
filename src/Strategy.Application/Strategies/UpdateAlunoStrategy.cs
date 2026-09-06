@@ -10,11 +10,11 @@ namespace Strategy.Application.Strategies;
 [StrategyKey("UpdateAlunoStrategy")]
 public class UpdateAlunoStrategy(
         IRepositoryBase<Aluno> alunoRepository,
-        ILogger<CreateAlunoStrategy> logger
+        ILogger<UpdateAlunoStrategy> logger
 ) : IMessageStrategy
 {
     private readonly IRepositoryBase<Aluno> _alunoRepository = alunoRepository;
-    private readonly ILogger<CreateAlunoStrategy> _logger = logger;
+    private readonly ILogger<UpdateAlunoStrategy> _logger = logger;
 
     public async Task ExecuteAsync(string message, CancellationToken cancellationToken)
     {

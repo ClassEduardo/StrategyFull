@@ -13,8 +13,10 @@ public class StrategyContext(
         Event eventReceived, 
         CancellationToken cancellationToken)
     {
+        // Cria um novo escopo
         using var scope = serviceProvider.CreateScope();
 
+        // Obtem os tipos com base na key "eventReceived.Type"
         var strategy = scope.ServiceProvider.GetKeyedService<IMessageStrategy>(eventReceived.Type)
             ?? throw new InvalidOperationException(
                 $"Strategy '{eventReceived.Type}' não encontrada.");
